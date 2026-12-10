@@ -14,6 +14,8 @@ const fullCart = document.querySelector('[data-full-cart]');
 const cartCheckout = document.querySelector('[data-cart-checkout]');
 const checkoutContent = document.querySelector('[data-checkout-content]');
 const announcement = document.querySelector('[data-status]');
+const stripeSandbox = document.documentElement.dataset.stripeSandbox;
+const stripeButton = document.querySelector('[data-stripe-checkout]');
 const maxQuantity = 99;
 const previewSubtotal = document.querySelector('[data-preview-subtotal]');
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
@@ -69,6 +71,7 @@ function renderCart() {
   const summary = items.length ? items.map(([id, quantity]) => cartLine(id, quantity)).join('') : emptyState();
   cartContent.innerHTML = summary;
   cartFooter.hidden = !items.length;
+  if (stripeSandbox && stripeButton) stripeButton.hidden = !items.length;
   if (previewSubtotal) {
     const subtotal = items.reduce((total, [id, quantity]) =>
       total + productById.get(id).previewPriceCents * quantity, 0);
@@ -193,3 +196,43 @@ if (inquiry) {
 }
 
 renderCart();
+
+if (stripeSandbox && stripeButton) {
+  const notice = document.querySelector('[data-stripe-notice]');
+  const status = document.querySelector('[data-stripe-status]');
+  notice.textContent = stripeSandbox === 'tax'
+    ? 'Stripe sandbox checkout with test tax calculation. Use test details only.'
+    : 'Stripe sandbox checkout. Use test details only. Tax and delivery are excluded from this payment test.';
+  if (new URLSearchParams(window.location.search).has('stripe_test')) {
+    status.hidden = false;
+    status.textContent = 'You returned from Stripe. Check the sandbox dashboard for the test payment status.';
+  }
+
+  let previousCart;
+  let attempt;
+  stripeButton.addEventListener('click', async () => {
+    const items = Object.entries(cart).map(([id, quantity]) => ({ id, quantity }));
+    const snapshot = JSON.stringify(items);
+    if (snapshot !== previousCart) {
+      previousCart = snapshot;
+      attempt = crypto.randomUUID();
+    }
+    stripeButton.disabled = true;
+    status.hidden = false;
+    status.textContent = 'Opening Stripe sandbox checkout…';
+    try {
+      const response = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items, attempt }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      window.location.assign(result.url);
+    } catch (error) {
+      status.textContent = error.message || 'Unable to open Stripe sandbox checkout.';
+    } finally {
+      stripeButton.disabled = false;
+    }
+  });
+}
