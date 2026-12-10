@@ -15,6 +15,9 @@ const cartCheckout = document.querySelector('[data-cart-checkout]');
 const checkoutContent = document.querySelector('[data-checkout-content]');
 const announcement = document.querySelector('[data-status]');
 const maxQuantity = 99;
+const previewSubtotal = document.querySelector('[data-preview-subtotal]');
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const previewPrice = cents => usd.format(cents / 100);
 let cart = readCart();
 
 function readCart() {
@@ -49,7 +52,7 @@ function emptyState() {
 
 function cartLine(id, quantity, editable = true) {
   const product = productById.get(id);
-  return `<article class="cart-line"><img src="${siteUrl(`assets/${product.image}.webp`)}" alt="" width="76" height="64"><div><h3><a href="${siteUrl(`shop/${id}/`)}">${product.name}</a></h3><p>Pricing to be confirmed</p>
+  return `<article class="cart-line"><img src="${siteUrl(`assets/${product.image}.webp`)}" alt="" width="76" height="64"><div><h3><a href="${siteUrl(`shop/${id}/`)}">${product.name}</a></h3><p>${previewPrice(product.previewPriceCents)} each · preview price</p>
     ${editable ? `<div class="line-actions" aria-label="Quantity for ${product.name}">
       <button type="button" data-operation="decrease" data-id="${id}" aria-label="Decrease quantity of ${product.name}">−</button>
       <span aria-label="Quantity ${quantity}">${quantity}</span>
@@ -66,6 +69,12 @@ function renderCart() {
   const summary = items.length ? items.map(([id, quantity]) => cartLine(id, quantity)).join('') : emptyState();
   cartContent.innerHTML = summary;
   cartFooter.hidden = !items.length;
+  if (previewSubtotal) {
+    const subtotal = items.reduce((total, [id, quantity]) =>
+      total + productById.get(id).previewPriceCents * quantity, 0);
+    previewSubtotal.hidden = !items.length;
+    previewSubtotal.textContent = `Preview subtotal: ${previewPrice(subtotal)}`;
+  }
   if (fullCart) fullCart.innerHTML = summary;
   if (cartCheckout) cartCheckout.hidden = !items.length;
   if (checkoutContent) {

@@ -2,6 +2,7 @@ export const products = [
   {
     id: 'metal-fireplace',
     name: 'Metal Fireplace',
+    previewPriceCents: 10000,
     category: 'Fire & gathering',
     image: 'fireplace',
     alt: 'Illustration of a black outdoor fireplace with a fire inside',
@@ -10,6 +11,7 @@ export const products = [
   {
     id: 'metal-mug-stove',
     name: 'Metal Mug Stove',
+    previewPriceCents: 10000,
     category: 'Outdoor stoves',
     image: 'stove',
     alt: 'Illustration of a dark cylindrical stove with a mug-shaped handle',
@@ -18,6 +20,7 @@ export const products = [
   {
     id: 'collapsible-grill',
     name: 'Collapsible Grill',
+    previewPriceCents: 10000,
     category: 'Outdoor cooking',
     image: 'grill',
     alt: 'Illustration of a collapsible metal grill on a rocky outdoor surface',
