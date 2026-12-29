@@ -13,6 +13,7 @@
   <link rel="icon" href="../assets/tree-logo.webp" type="image/webp">
   <link rel="stylesheet" href="../studio.css">
   <script type="module" src="../studio.js"></script>
+  <script type="module" src="email-draft.js"></script>
 </head>
 <body>
   <a class="studio-skip" href="#main">Skip to content</a>
@@ -27,9 +28,9 @@
       <p>Have a piece in mind? A short description, rough dimensions and your timing are a good place to start.</p>
     </div></section>
     <section class="studio-section"><div class="studio-wrap studio-contact-grid">
-      <div><h2>Get in touch.</h2><p>Message us directly on Instagram, or use the form to put your project details together first.</p><a class="studio-text-link" href="https://www.instagram.com/metal_tree_creations/">Message Metal Tree Creations on Instagram</a></div>
-      <form class="studio-inquiry" data-inquiry aria-describedby="inquiry-help"><label>Inquiry type<select name="type"><option>Product question</option><option>Custom project quote</option><option>General inquiry</option></select></label><label data-service hidden>Project type<select name="service"><option value="">Select a service</option><option>Custom metal fabrication</option><option>Patio furniture</option><option>Barn wood furniture</option><option>Custom doors</option><option>Custom gates</option><option>Garden décor</option><option>Laser engraving</option><option>Metal staircases</option><option>Railings</option><option>Architectural metalwork</option></select></label><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label><label>What can we help with?<textarea name="message" rows="6" required maxlength="2500" placeholder="For a quote, include the scope, approximate dimensions and target timeline."></textarea></label><p id="inquiry-help" class="small">This form prepares a draft in your browser. You can copy it into an Instagram message.</p><button type="submit" class="studio-button">Prepare message</button>
-  <div class="message-result" data-message-result hidden><label>Your draft<textarea data-message rows="7" readonly></textarea></label><div class="actions"><button class="studio-button studio-button--outline" type="button" data-copy-message>Copy message</button></div><p class="small" data-copy-status role="status"></p></div></form>
+      <div><h2>Get in touch.</h2><p>Use the form to start an email about your project, or message us directly on Instagram.</p><p><a class="studio-text-link" href="mailto:contact@metaltreecreations.com" data-contact-email>Email Metal Tree Creations</a></p><a class="studio-text-link" href="https://www.instagram.com/metal_tree_creations/">Message Metal Tree Creations on Instagram</a></div>
+      <form class="studio-inquiry" data-email-inquiry aria-describedby="inquiry-help"><label>Inquiry type<select name="type"><option>Product question</option><option>Custom project quote</option><option>General inquiry</option></select></label><label data-service hidden>Project type<select name="service"><option value="">Select a service</option><option>Custom metal fabrication</option><option>Patio furniture</option><option>Barn wood furniture</option><option>Custom doors</option><option>Custom gates</option><option>Garden décor</option><option>Laser engraving</option><option>Metal staircases</option><option>Railings</option><option>Architectural metalwork</option></select></label><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label><label>What can we help with?<textarea name="message" rows="6" required maxlength="2500" placeholder="For a quote, include the scope, approximate dimensions and target timeline."></textarea></label><p id="inquiry-help" class="small">This opens a draft in your email app. Review it there and send it when you’re ready.</p><button type="submit" class="studio-button" hidden>Open email draft</button>
+  <div class="message-result" data-message-result hidden><a class="studio-text-link" data-email-draft>Open the draft again</a></div></form>
     </div></section>
   </main>
   <footer class="studio-footer"><div class="studio-wrap">
