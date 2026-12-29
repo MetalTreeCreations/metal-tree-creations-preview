@@ -58,3 +58,40 @@ if (inquiry) {
   });
 }
 
+
+const heroVideo = document.querySelector('[data-hero-video]');
+const heroVideoToggle = document.querySelector('[data-hero-video-toggle]');
+
+if (heroVideo && heroVideoToggle) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function updateVideoToggle() {
+    heroVideoToggle.hidden = reducedMotion.matches || Boolean(heroVideo.error);
+    heroVideoToggle.textContent = heroVideo.paused ? 'Play background video' : 'Pause background video';
+  }
+
+  function playHeroVideo() {
+    if (!heroVideo.hasAttribute('src')) heroVideo.src = heroVideo.dataset.heroVideo;
+    heroVideo.play().catch(updateVideoToggle);
+  }
+
+  heroVideo.addEventListener('playing', () => {
+    heroVideo.classList.add('is-playing');
+    updateVideoToggle();
+  });
+  heroVideo.addEventListener('pause', updateVideoToggle);
+  heroVideo.addEventListener('error', () => {
+    heroVideo.classList.remove('is-playing');
+    updateVideoToggle();
+  });
+  heroVideoToggle.addEventListener('click', () => {
+    if (heroVideo.paused) playHeroVideo();
+    else heroVideo.pause();
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) heroVideo.pause();
+    updateVideoToggle();
+  });
+  updateVideoToggle();
+  if (!reducedMotion.matches && !navigator.connection?.saveData) playHeroVideo();
+}
