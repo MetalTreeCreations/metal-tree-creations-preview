@@ -11,8 +11,8 @@
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#f4f2ea">
   <link rel="icon" href="../assets/tree-logo.webp" type="image/webp">
-  <link rel="stylesheet" href="../studio.css">
-  <script type="module" src="../studio.js"></script>
+  <link rel="stylesheet" href="../studio.css?v=workshop-video">
+  <script type="module" src="../studio.js?v=workshop-video"></script>
 </head>
 <body>
   <a class="studio-skip" href="#main">Skip to content</a>
@@ -22,10 +22,20 @@
     <div class="studio-header-actions"><a class="studio-shop" href="https://shop.metaltreecreations.com/">Shop</a><button class="studio-menu" type="button" aria-expanded="false" aria-controls="studio-nav" hidden>Menu</button></div>
   </div></header>
   <main id="main">
-    <section class="studio-page-hero"><div class="studio-wrap">
-      <p class="studio-kicker">Services</p><h1>Custom fabrication.</h1>
-      <p>Architectural metalwork, furniture and decorative pieces shaped around the space and how you use it.</p>
-    </div></section>
+    <section class="studio-hero">
+      <div class="studio-hero-media" aria-hidden="true">
+        <img src="../assets/workshop-laser-cutting.webp" alt="" width="768" height="432" fetchpriority="high" decoding="async">
+        <video data-hero-video="../assets/workshop-laser-cutting.mp4" width="768" height="432" muted loop playsinline preload="none"></video>
+      </div>
+      <div class="studio-wrap studio-hero-grid">
+        <div class="studio-hero-copy">
+          <p class="studio-kicker">Services</p>
+          <h1>Custom<br>fabrication.</h1>
+          <p>Architectural metalwork, furniture and decorative pieces shaped around the space and how you use it.</p>
+        </div>
+        <button class="studio-hero-video-toggle" type="button" data-hero-video-toggle hidden>Play background video</button>
+      </div>
+    </section>
     <section class="studio-section"><div class="studio-wrap studio-services-grid">
       <div><h2>What we make.</h2></div>
       <div class="studio-service-list">
