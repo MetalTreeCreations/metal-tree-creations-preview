@@ -1,0 +1,41 @@
+/* Real project photos and curated social posts. */
+.portfolio-project-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px) clamp(16px,2.5vw,36px); }
+.portfolio-project { min-width:0; }
+.portfolio-media {position:relative;background:#dedfd9;}
+.portfolio-rail { display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;overscroll-behavior-x:contain; }
+.portfolio-rail:focus-visible {outline:3px solid #406b52;outline-offset:3px;}
+.portfolio-rail figure {flex:0 0 100%;margin:0;scroll-snap-align:start;min-width:0;}
+.portfolio-rail img {display:block;width:100%;aspect-ratio:5/4;object-fit:contain;background:#dedfd9;}
+.portfolio-controls {position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:9px;background:#1c201bef;color:#fff;padding:5px;border-radius:3px;box-shadow:0 3px 9px #0003;}
+.portfolio-controls[hidden]{display:none!important;}
+.portfolio-controls button {width:40px;height:40px;background:transparent;border:1px solid #ffffff52;color:white;cursor:pointer;display:grid;place-items:center;padding:0;}
+.portfolio-controls button:disabled {opacity:.35;cursor:default;}
+.portfolio-controls button:hover:not(:disabled){background:#ffffff29;}
+.portfolio-controls svg{width:21px;height:21px;} .portfolio-controls [data-project-next] svg{transform:rotate(180deg);}
+.portfolio-controls span{min-width:45px;text-align:center;font-size:.87rem;font-variant-numeric:tabular-nums;}
+.portfolio-caption {padding:16px 0 0;border-bottom:1px solid var(--rule);padding-bottom:18px;}
+.portfolio-caption h3{font-size:clamp(1.3rem,2vw,1.65rem);margin:0 0 6px;}
+.portfolio-caption p{margin:0 0 8px;color:var(--muted);font-size:.96rem;line-height:1.5;}
+.portfolio-caption a{font-size:.88rem;}
+.portfolio-social-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+.portfolio-social-card {display:flex;flex-direction:column;border:1px solid var(--rule);background:var(--chalk);color:var(--charcoal);text-decoration:none;min-width:0;}
+.portfolio-social-card:hover .portfolio-social-link{text-decoration:underline;}
+.portfolio-social-img{position:relative;background:#1c201b;}
+.portfolio-social-img img{width:100%;display:block;aspect-ratio:4/5;object-fit:contain;}
+.portfolio-play{position:absolute;bottom:10px;right:10px;width:38px;height:38px;display:grid;place-items:center;color:#fff;background:#1c201be8;border:1px solid #fff8;border-radius:50%;}
+.portfolio-play svg{width:23px;height:23px;}
+.portfolio-social-caption{padding:15px;display:flex;flex-direction:column;flex:1;}
+.portfolio-social-caption h3{font-size:1.13rem;margin:0 0 6px;}
+.portfolio-social-caption p{font-size:.87rem;line-height:1.45;color:var(--muted);margin:0 0 12px;}
+.portfolio-social-link{margin-top:auto;font-size:.88rem;font-weight:650;text-decoration:underline;text-underline-offset:4px;}
+.portfolio-instagram-dialog {width:min(540px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--rule);background:var(--chalk);color:var(--charcoal);padding:18px;}
+.portfolio-instagram-dialog::backdrop{background:#101410b5;}
+.portfolio-dialog-header{display:flex;align-items:start;justify-content:space-between;gap:12px;margin:0 0 14px;}
+.portfolio-dialog-header h2{font-size:1.35rem;margin:3px 0;}
+.portfolio-dialog-header button{border:1px solid var(--rule);width:42px;height:42px;font:inherit;font-size:1.6rem;background:transparent;cursor:pointer;color:inherit;}
+.portfolio-embed{background:#e9e8e1;min-height:300px;}
+.portfolio-embed iframe{display:block;border:0;width:100%;height:min(570px,62dvh);}
+.portfolio-embed-note{font-size:.88rem;color:var(--muted);margin:12px 0;}
+.portfolio-external-post{background:var(--forest);color:var(--chalk);border:1px solid var(--forest);width:100%;}
+@media(max-width:760px){.portfolio-project-grid{grid-template-columns:1fr;}.portfolio-social-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.portfolio-controls{bottom:8px;right:8px;}.portfolio-rail img{aspect-ratio:5/4;}}
+@media(max-width:420px){.portfolio-social-grid{gap:9px;}.portfolio-social-caption{padding:12px 9px;}.portfolio-social-caption h3{font-size:1rem;}}
