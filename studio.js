@@ -70,6 +70,13 @@ if (heroVideo && heroVideoToggle) {
     heroVideoToggle.textContent = heroVideo.paused ? 'Play background video' : 'Pause background video';
   }
 
+  const startTime = Number(heroVideo.dataset.heroStart ?? 0);
+  if (startTime > 0) {
+    heroVideo.addEventListener('loadedmetadata', () => {
+      if (startTime < heroVideo.duration) heroVideo.currentTime = startTime;
+    }, { once: true });
+  }
+
   function playHeroVideo() {
     if (!heroVideo.hasAttribute('src')) heroVideo.src = heroVideo.dataset.heroVideo;
     heroVideo.play().catch(updateVideoToggle);
